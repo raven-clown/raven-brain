@@ -46,6 +46,8 @@ DevOps, full-stack web development, and production line support for the factory'
 
 **Harbor, NiFi and container guides.** Installed and set up Harbor as the team's container image registry that the CI/CD pipelines push to, installed the central NiFi cluster, and trained IT staff to use both. Wrote the team's Docker and Podman guides, covering how to build, run and move containers in an air-gapped network.
 
+**Build, scan, deploy and monitor.** Day to day I work across the whole delivery chain: GitLab and Rancher with Harbor to build and deploy (Kubernetes and Docker), Zabbix, Grafana and Consul to watch the services, Fortify and Black Duck to scan the code and the open-source packages the projects use, Jira and Confluence for tracking and documentation, and the data platform tools (NiFi, Kafka, MinIO, OpenSearch, APIM and Swagger) that the projects build on.
+
 **Knowledge building and AI evaluation.** Pulls documents from SharePoint, Confluence and past ticket resolutions, writes summaries of them, and a person reviews each one before it goes into the assistant's knowledge. Built evaluation sets (MES, SAP and general questions) from real chat logs and scored the new assistant side by side against the old one, by chat mode. The whole portal is written up in [DET-AI-Center](../det-ai-center).
 
 **Observability stack.** Set up Prometheus and Grafana for metrics, and OpenSearch for centralized log storage and search across the team's services. OpenSearch runs on two servers with the data split by index.
