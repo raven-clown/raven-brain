@@ -163,7 +163,8 @@ flowchart LR
     Out --> Rev
 ```
 
-- **Scale:** thousands of source files from several SharePoint folders and Confluence spaces, cut into tens of thousands of passages, plus an import of the old system's documents and chats.
+- **Scale:** about 4,900 files, roughly 8 GB, are kept from 8 sources (4 SharePoint folders and 4 Confluence spaces), cut into tens of thousands of passages, plus a few manual uploads and an import of the old system's documents and chats. Most sources stay in step with their original every day, and a handful of files that cannot be read are listed so a person can fix them.
+- **In use:** since launch the assistant has answered about 2,800 questions for about 340 people, 98.6 percent of them from documents, with a median answer time of about 6.6 seconds.
 - **Preparation:** a worker, a person or a Qwen model rewrites each file for the AI and describes its pictures. Every result arrives as "review" and nothing reaches an answer until a person has read it. Publishing and undoing are one click each.
 - **Data tables:** key users, contacts, error codes, plants and MES parameters, filled from prepared documents or Excel sheets after a person confirms the columns. The AI can call lookup tools on them before it answers, at most four steps, with a fallback to plain retrieval.
 - **Document graph:** attachments, links, versions, same content and prepared-from links join related passages into retrieval and power "related documents".
