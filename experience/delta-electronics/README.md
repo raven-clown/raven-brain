@@ -8,7 +8,7 @@ DevOps, full-stack web development, and production line support for the factory'
 
 ## What I built
 
-**Production line support.** Troubleshoot MES, application, and data issues reported from the floor, and work with the people on the line until each one is resolved.
+**Production line support.** Handle night-shift support cases from the factories: order status and SAP sync, station locks, missing data on the quality pages, test program connection errors, and API traffic problems. Find the cause with the log platform and the AI assistant, write each case up in a shift work log, and follow it until the user confirms it is fixed.
 
 **CI/CD platform.** Built and maintain the GitLab CI/CD pipelines for `mfg-portal-frontend` (React/Vite) and `mfg-portal-api` (ASP.NET Core), deploying through a Rancher-managed Kubernetes cluster with images pushed to Harbor. Was the first person on the Thai team to put this Rancher/Kubernetes/GitLab CI-CD architecture together and present it to the whole IT department. Other application teams and the server team are now adopting it, and I'm the point of contact for that rollout. Also wrote the training for it: slides and a wiki page, "Kubernetes on Rancher", for IT developers, covering what each part is and how to check and deploy an app.
 
@@ -38,7 +38,17 @@ DevOps, full-stack web development, and production line support for the factory'
 
 **Digital Twin of production lines.** Started in November, for the pilot lines of each site. A Go service builds a model of each line from the factory's own logs: the order of the stations, cycle time, yield, and which machines and limits are covered, with a quality grade per line. It keeps a daily history per station and per IoT machine, and answers line metrics (line balance, first-pass yield, the bottleneck), test value statistics, machine health, warnings, and a what-if: add one machine at a station and see the new output per hour. A person confirms or edits each station's spec and every edit is saved. The AI Center page draws each line from left to right with bar height as time per unit, a map of machines grouped by site and zone with four states, and a reading guide, in English, Traditional Chinese and Thai. Before building it, wrote a capability map of what a full digital twin needs, what the existing MES screens already show, and what is missing. First version, not deployed yet.
 
-**Observability stack.** Set up Prometheus and Grafana for metrics, and OpenSearch for centralized log storage and search across the team's services.
+**MES REST API reports (C#).** Extended the company's MES REST API (C#, ASP.NET Core) with report endpoints for the factory: Yield Tracker reports, Quality Block control, CTP check reports, DNI shipping, line balance and dashboard line events. They are read-only, capped and paged so they never put load on the live Oracle database, and older versions were left untouched. Moved the API's source code into GitLab and built its CI/CD pipeline, so a commit is built, tested and deployed without hand copying.
+
+**DNI Shipping Report.** Rebuilt the DNI Shipping Report as an API call and a page in the MES web app. It follows the work orders from the shipped unit down to its child boards, so a person can look up an invoice and see which boards were inside. The page takes several invoices in one search, shows shipping locations and exports through a dialog. Added a download-all button for AOI images.
+
+**MES web app pages.** The factory-facing pages live in the MES web app (React, TypeScript, GitLab CI): the Yield Tracker Report (batch export, cached hover previews and a switch to the new API), the CTP check, the DNI Shipping Report, the Requirement page wired to the new requirement API, and the API Dashboard, which is the log analytics inside the MES portal with a phone layout, shareable reports and statistics on the assistant's use. A Dashboard Finance page for the Finance role was added the same way.
+
+**Harbor, NiFi and container guides.** Installed and set up Harbor as the team's container image registry that the CI/CD pipelines push to, installed the central NiFi cluster, and trained IT staff to use both. Wrote the team's Docker and Podman guides, covering how to build, run and move containers in an air-gapped network.
+
+**Knowledge building and AI evaluation.** Pulls documents from SharePoint, Confluence and past ticket resolutions, writes summaries of them, and a person reviews each one before it goes into the assistant's knowledge. Built evaluation sets (MES, SAP and general questions) from real chat logs and scored the new assistant side by side against the old one, by chat mode. The whole portal is written up in [DET-AI-Center](../det-ai-center).
+
+**Observability stack.** Set up Prometheus and Grafana for metrics, and OpenSearch for centralized log storage and search across the team's services. OpenSearch runs on two servers with the data split by index.
 
 ## Full technical write-up
 
