@@ -1,6 +1,6 @@
-# DET-AI-Center
+# det-ai-center
 
-The web portal that brings together every AI project my team built for the factory IT group: an AI assistant that answers from company documents, an admin console for all the AIs, a log analysis platform, a finance matching tool and a digital twin of production lines. I built the portal from the first page to every system behind it.
+det-ai-center is a project at Delta Electronics Thailand: the web portal that brings together every AI project my team built for the factory IT group: an AI assistant that answers from company documents, an admin console for all the AIs, a log analysis platform, a finance matching tool and a digital twin of production lines. I built the portal from the first page to every system behind it.
 
 Everything on this page uses sample data. No screen, number or name comes from a live system.
 
@@ -18,7 +18,7 @@ Everything on this page uses sample data. No screen, number or name comes from a
 
 ## What it is
 
-DET-AI-Center started as the shell split out of the older MES web app: single sign-on, access checks, layout, sidebar and header. Every project was then added as one folder, and one small declaration per project creates its card on the Home page, its About entry, its route, its sidebar item with an icon, its search entry and its access check.
+det-ai-center started as the shell split out of the older MES web app: single sign-on, access checks, layout, sidebar and header. Every project was then added as one folder, and one small declaration per project creates its card on the Home page, its About entry, its route, its sidebar item with an icon, its search entry and its access check.
 
 ```mermaid
 flowchart LR
@@ -133,7 +133,7 @@ The log assistant is a second, separate AI from AI Deltron. It learns from the l
 
 A tool for the Finance team. Each month it finds the same company across SAP customer and vendor exports, puts each under its parent group and adds up sales and purchases per currency. Every number comes from code, and the AI only answers narrow questions such as whether two names are one legal entity.
 
-**Principle:** code calculates, the AI only gives opinions. Its answers are claims that a reference file of known groups outranks and a person can overrule, every decision is stored with who made it and why, and a second run asks nothing new. Pages cover Months, Files, Run (seven steps with live progress), To check, Release, Summary, Groups and partners, Companies, Ranking, Charts, Export (Excel, PDF, Word and PowerPoint in four languages) and Manage for managers. A first Dashboard Finance page inside the MES web app opens only to the Finance role.
+**Principle:** code calculates, the AI only gives opinions. Its answers are claims that a reference file of known groups outranks and a person can overrule, every decision is stored with who made it and why, and a second run asks nothing new. Pages cover Months, Files, Run (seven steps with live progress), To check, Release, Summary, Groups and partners, Companies, Ranking, Charts, Export (Excel, PDF, Word and PowerPoint in four languages) and Manage for managers. A first Dashboard Finance page in the separate [mesapp](../mesapp) project reuses the same API and opens only to the Finance role.
 
 ### Digital Twin
 
@@ -178,15 +178,13 @@ flowchart LR
 
 | Project | Languages | Delivery and tools |
 |---|---|---|
-| DET-AI-Center portal | TypeScript, CSS | Vite build to static files behind nginx, Vitest, ESLint |
+| det-ai-center portal | TypeScript, CSS | Vite build to static files behind nginx, Vitest, ESLint |
 | AI backend | Python for the AI parts, Go for the shared services | Docker Compose, GitLab CI with a deploy runner, PostgreSQL + pgvector, MinIO, NATS JetStream |
 | Log platform | Python for the API and parsers, Go for collecting and importing | Docker Compose, GitLab CI, blue/green API behind nginx, OpenSearch |
-| MES web app (Yield Tracker, CTP check, DNI Shipping, API Dashboard pages) | TypeScript, CSS | GitLab CI |
 | Finance matching | Python, TypeScript, Go | Docker Compose, GitLab CI, NATS JetStream, PostgreSQL |
 | Digital Twin | Go | Docker, GitLab CI |
-| Requirement tracking | Python | Docker Compose, SQL Server, MinIO |
-| MES REST API | C# (ASP.NET Core) | GitLab CI/CD, Oracle and SQL Server |
-| Factory yield, CTP and dashboard tools | TypeScript and C# (.NET 8) | Kubernetes on Rancher, Harbor, GitLab CI/CD, Docker Swarm |
+
+The factory report pages (Yield Tracker, CTP check, DNI Shipping) belong to a separate project, [mesapp](../mesapp), and the rest of my Delta work is on the [Delta page](../delta-electronics).
 
 The AI backend repository also receives changes from a teammate. The other repositories are mostly my own work.
 
@@ -209,11 +207,10 @@ All of these are drawn with sample data.
 | ![AI OpenSearch Issues](images/ai-opensearch-issues.png) | ![AI OpenSearch Search](images/ai-opensearch-search.png) |
 | ![AI Finance](images/ai-finance.png) | ![Digital Twin](images/digital-twin.png) |
 | ![Home](images/home.png) | ![Plant 3D](images/plant-3d.png) |
-| ![Yield Tracker Report](images/mesapp-yield-tracker.png) | ![CTP check](images/mesapp-ctp-check.png) |
-| ![DNI Shipping Report](images/mesapp-dni-shipping.png) | ![AI Monitor Sources](images/ai-monitor-sources.png) |
-| ![AI Monitor People](images/ai-monitor-users.png) | ![AI Monitor Overview](images/ai-monitor-overview.png) |
+| ![AI Monitor Sources](images/ai-monitor-sources.png) | ![AI Monitor People](images/ai-monitor-users.png) |
+| ![AI Monitor Overview](images/ai-monitor-overview.png) | |
 
-A slide deck of the whole portfolio is in [`portfolio-delta.pptx`](portfolio-delta.pptx), and sample requests and responses for each system are in [`api-examples.md`](api-examples.md).
+Sample requests and responses for each system are in [`api-examples.md`](api-examples.md). A slide deck of my Delta work is in [`portfolio-delta.pptx`](../delta-electronics/portfolio-delta.pptx).
 
 ## See also
 

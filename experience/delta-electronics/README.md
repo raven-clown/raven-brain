@@ -42,15 +42,25 @@ DevOps, full-stack web development, and production line support for the factory'
 
 **DNI Shipping Report.** Rebuilt the DNI Shipping Report as an API call and a page in the MES web app. It follows the work orders from the shipped unit down to its child boards, so a person can look up an invoice and see which boards were inside. The page takes several invoices in one search, shows shipping locations and exports through a dialog. Added a download-all button for AOI images.
 
-**MES web app pages.** The factory-facing pages live in the MES web app (React, TypeScript, GitLab CI): the Yield Tracker Report (batch export, cached hover previews and a switch to the new API), the CTP check, the DNI Shipping Report, and the API Dashboard, which is the log analytics inside the MES portal with a phone layout, shareable reports and statistics on the assistant's use. A Dashboard Finance page for the Finance role was added the same way.
+**MES web app pages ([mesapp](../mesapp)).** The factory-facing pages live in the MES web app (React, TypeScript, GitLab CI), a project separate from det-ai-center: the Yield Tracker Report (batch export, cached hover previews and a switch to the new API), the CTP check, the DNI Shipping Report, and the API Dashboard, which is the log analytics inside the MES portal with a phone layout, shareable reports and statistics on the assistant's use. A Dashboard Finance page for the Finance role was added the same way.
 
 **Harbor, NiFi and container guides.** Installed and set up Harbor as the team's container image registry that the CI/CD pipelines push to, installed the central NiFi cluster, and trained IT staff to use both. Wrote the team's Docker and Podman guides, covering how to build, run and move containers in an air-gapped network.
 
 **Build, scan, deploy and monitor.** Day to day I work across the whole delivery chain: GitLab and Rancher with Harbor to build and deploy (Kubernetes and Docker), Zabbix, Grafana and Consul to watch the services, Fortify and Black Duck to scan the code and the open-source packages the projects use, Jira and Confluence for tracking and documentation, and the data platform tools (NiFi, Kafka, MinIO, OpenSearch, APIM and Swagger) that the projects build on. I use all of them in my daily work and wrote the training guides for the team.
 
-**Knowledge building and AI evaluation.** Pulls documents from SharePoint, Confluence and past ticket resolutions, writes summaries of them, and a person reviews each one before it goes into the assistant's knowledge. Built evaluation sets (MES, SAP and general questions) from real chat logs and scored the new assistant side by side against the old one, by chat mode. The whole portal is written up in [DET-AI-Center](../det-ai-center).
+**Knowledge building and AI evaluation.** Pulls documents from SharePoint, Confluence and past ticket resolutions, writes summaries of them, and a person reviews each one before it goes into the assistant's knowledge. Built evaluation sets (MES, SAP and general questions) from real chat logs and scored the new assistant side by side against the old one, by chat mode. The whole portal is written up in [det-ai-center](../det-ai-center), and a slide deck of all my Delta work is in [`portfolio-delta.pptx`](portfolio-delta.pptx).
 
 **Observability stack.** Set up Prometheus and Grafana for metrics, and OpenSearch for centralized log storage and search across the team's services. OpenSearch runs on two servers with the data split by index.
+
+## Languages and delivery by project
+
+| Project | Languages | Delivery and tools |
+|---|---|---|
+| [det-ai-center](../det-ai-center) (AI portal, log platform, finance matching, Digital Twin) | TypeScript, Python, Go | Docker Compose, GitLab CI, PostgreSQL + pgvector, OpenSearch, MinIO, NATS JetStream |
+| [mesapp](../mesapp) (MES web app) | TypeScript | GitLab CI |
+| MES REST API | C# (ASP.NET Core) | GitLab CI/CD, Oracle, SQL Server |
+| Requirement tracking (backend) | Python | Docker Compose, SQL Server, MinIO |
+| Yield Tracker, CTP tool and MES dashboard | TypeScript and C# (.NET 8) | Kubernetes on Rancher, Harbor, GitLab CI/CD, Docker Swarm |
 
 ## Full technical write-up
 

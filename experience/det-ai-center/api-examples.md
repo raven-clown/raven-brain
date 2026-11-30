@@ -1,6 +1,6 @@
 # API examples
 
-How the APIs behind the DET-AI-Center portal are called and what comes back. Every system in the portal has its own service, so this page goes system by system: what the call is for, the request, the response (trimmed to the useful fields) and what happens behind it.
+How the APIs behind the det-ai-center portal are called and what comes back. Every system in the portal has its own service, so this page goes system by system: what the call is for, the request, the response (trimmed to the useful fields) and what happens behind it.
 
 Everything here is sample data. The host is always `https://api.example.internal`, tokens and employee numbers are placeholders, and every id, order, serial number, line and machine is invented. The shapes of the requests and responses are the real ones, read from the services. Long answers are cut with `...`.
 

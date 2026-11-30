@@ -169,7 +169,7 @@ Four Go projects for running agents in production. Each one works alone, and the
 </table>
 
 <p align="center">
-More: <a href="./experience/side-projects">side projects</a> · <a href="./experience/delta-electronics">work at Delta</a> · <a href="./experience/det-ai-center">DET-AI-Center</a> · <a href="./experience/architecture.md">architecture diagrams</a> · <a href="./experience/academic-projects">academic projects</a>
+More: <a href="./experience/side-projects">side projects</a> · <a href="./experience/delta-electronics">work at Delta</a> · <a href="./experience/det-ai-center">det-ai-center</a> · <a href="./experience/mesapp">mesapp</a> · <a href="./experience/architecture.md">architecture diagrams</a> · <a href="./experience/academic-projects">academic projects</a>
 </p>
 
 <br>
