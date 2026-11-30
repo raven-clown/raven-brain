@@ -86,8 +86,11 @@ flowchart LR
     OS --> API["FastAPI\nsearch, issues,\nAI assistant, exports"]
     OS --> Watch["Alert watcher\n(own container)"]
     Watch -->|"outbox, retries"| Teams["Teams\nwebhook or channel email"]
+    Watch -->|"asks each database\nonce a minute"| DBs[("MES databases\nread-only check")]
+    Watch --> Inc["Incidents\nwhere, when, why"]
+    Inc --> API
     Nginx["nginx\nblue/green API"] --> API
-    API --> UI["MES portal page and\nAI OpenSearch page"]
+    API --> UI["MES portal page and\nAI OpenSearch page\n(Issues, Database pools,\nDelta IoT)"]
     API --> Ext["External API\nfor other AI tools"]
 ```
 
@@ -111,6 +114,22 @@ flowchart LR
     API --> Store[("MinIO / NATS")]
     Ops["Ops (Go)\ncontainer scaling"] -.-> API
     Analytics["Analytics (Go)\nAI Monitor numbers"] --> PG
+```
+
+### Delta: Digital Twin of Production Lines
+
+A model of each pilot line built from the factory's own data, with what-if estimates and a page in AI Center.
+
+```mermaid
+flowchart LR
+    Logs[("OpenSearch\nfactory logs")] --> Builder["Spec builder (Go)\nstation order, cycle time,\nyield, coverage, grade"]
+    IoT["Delta IoT\nmachine data"] --> Builder
+    Builder --> Specs[("Spec store\nconfirmed edits")]
+    Builder --> Hist[("Daily history\nper station and machine")]
+    Specs --> Twin["Twin API (Go)\nline metrics, what-if,\nmachine health, warnings"]
+    Hist --> Twin
+    Twin --> Page["AI Center page\nline view, machine map,\nreading guide"]
+    Eng["Engineer"] -->|"confirm or edit\nstation spec"| Twin
 ```
 
 ### Delta: AIFinance
