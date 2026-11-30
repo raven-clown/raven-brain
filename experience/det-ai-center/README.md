@@ -210,7 +210,8 @@ All of these are drawn with sample data.
 | ![AI Finance](images/ai-finance.png) | ![Digital Twin](images/digital-twin.png) |
 | ![Home](images/home.png) | ![Plant 3D](images/plant-3d.png) |
 | ![Yield Tracker Report](images/mesapp-yield-tracker.png) | ![CTP check](images/mesapp-ctp-check.png) |
-| ![DNI Shipping Report](images/mesapp-dni-shipping.png) | |
+| ![DNI Shipping Report](images/mesapp-dni-shipping.png) | ![AI Monitor Sources](images/ai-monitor-sources.png) |
+| ![AI Monitor People](images/ai-monitor-users.png) | ![AI Monitor Overview](images/ai-monitor-overview.png) |
 
 A slide deck of the whole portfolio is in [`portfolio-delta.pptx`](portfolio-delta.pptx), and sample requests and responses for each system are in [`api-examples.md`](api-examples.md).
 

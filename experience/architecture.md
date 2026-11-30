@@ -169,6 +169,8 @@ flowchart LR
     Oracle[("Oracle MES DBs")] -->|"CDC / JDBC"| NiFi["Central NiFi\nplatform"]
     NiFi -->|"raw topics"| Kafka[("Central Kafka platform\nKRaft, 3 brokers, RF 3")]
     Apps["Other IT apps"] <--> Kafka
+    Events["Logs, events and\nAPI call data"] -->|"produce"| Kafka
+    Kafka -->|"their own consumer groups"| Teams["Other teams\nread and process the data\nthemselves"]
     Kafka --> Spark["Spark Structured\nStreaming"]
     Spark -->|"gold topics"| Kafka
     Airflow["Airflow workflows\nevery 15-30 min"] -.-> Spark
