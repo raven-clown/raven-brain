@@ -163,7 +163,7 @@ flowchart LR
     Out --> Rev
 ```
 
-- **Scale:** the first import in October held about 4,700 source files from 4 SharePoint folders and 4 Confluence spaces, cut into about 80,000 passages, plus an import of the old system's documents and chats.
+- **Scale:** thousands of source files from several SharePoint folders and Confluence spaces, cut into tens of thousands of passages, plus an import of the old system's documents and chats.
 - **Preparation:** a worker, a person or a Qwen model rewrites each file for the AI and describes its pictures. Every result arrives as "review" and nothing reaches an answer until a person has read it. Publishing and undoing are one click each.
 - **Data tables:** key users, contacts, error codes, plants and MES parameters, filled from prepared documents or Excel sheets after a person confirms the columns. The AI can call lookup tools on them before it answers, at most four steps, with a fallback to plain retrieval.
 - **Document graph:** attachments, links, versions, same content and prepared-from links join related passages into retrieval and power "related documents".
@@ -180,7 +180,7 @@ flowchart LR
 | DET-AI-Center portal | TypeScript, CSS | Vite build to static files behind nginx, Vitest, ESLint |
 | AI backend | Python for the AI parts, Go for the shared services | Docker Compose, GitLab CI with a deploy runner, PostgreSQL + pgvector, MinIO, NATS JetStream |
 | Log platform | Python for the API and parsers, Go for collecting and importing | Docker Compose, GitLab CI, blue/green API behind nginx, OpenSearch |
-| MES web app (Yield Tracker, CTP check, DNI Shipping, Requirement, API Dashboard pages) | TypeScript, CSS | GitLab CI |
+| MES web app (Yield Tracker, CTP check, DNI Shipping, API Dashboard pages) | TypeScript, CSS | GitLab CI |
 | Finance matching | Python, TypeScript, Go | Docker Compose, GitLab CI, NATS JetStream, PostgreSQL |
 | Digital Twin | Go | Docker, GitLab CI |
 | Requirement tracking | Python | Docker Compose, SQL Server, MinIO |
@@ -208,6 +208,8 @@ All of these are drawn with sample data.
 | ![AI OpenSearch Issues](images/ai-opensearch-issues.png) | ![AI OpenSearch Search](images/ai-opensearch-search.png) |
 | ![AI Finance](images/ai-finance.png) | ![Digital Twin](images/digital-twin.png) |
 | ![Home](images/home.png) | ![Plant 3D](images/plant-3d.png) |
+| ![Yield Tracker Report](images/mesapp-yield-tracker.png) | ![CTP check](images/mesapp-ctp-check.png) |
+| ![DNI Shipping Report](images/mesapp-dni-shipping.png) | |
 
 A slide deck of the whole portfolio is in [`portfolio-delta.pptx`](portfolio-delta.pptx), and sample requests and responses for each system are in [`api-examples.md`](api-examples.md).
 

@@ -42,7 +42,7 @@ DevOps, full-stack web development, and production line support for the factory'
 
 **DNI Shipping Report.** Rebuilt the DNI Shipping Report as an API call and a page in the MES web app. It follows the work orders from the shipped unit down to its child boards, so a person can look up an invoice and see which boards were inside. The page takes several invoices in one search, shows shipping locations and exports through a dialog. Added a download-all button for AOI images.
 
-**MES web app pages.** The factory-facing pages live in the MES web app (React, TypeScript, GitLab CI): the Yield Tracker Report (batch export, cached hover previews and a switch to the new API), the CTP check, the DNI Shipping Report, the Requirement page wired to the new requirement API, and the API Dashboard, which is the log analytics inside the MES portal with a phone layout, shareable reports and statistics on the assistant's use. A Dashboard Finance page for the Finance role was added the same way.
+**MES web app pages.** The factory-facing pages live in the MES web app (React, TypeScript, GitLab CI): the Yield Tracker Report (batch export, cached hover previews and a switch to the new API), the CTP check, the DNI Shipping Report, and the API Dashboard, which is the log analytics inside the MES portal with a phone layout, shareable reports and statistics on the assistant's use. A Dashboard Finance page for the Finance role was added the same way.
 
 **Harbor, NiFi and container guides.** Installed and set up Harbor as the team's container image registry that the CI/CD pipelines push to, installed the central NiFi cluster, and trained IT staff to use both. Wrote the team's Docker and Podman guides, covering how to build, run and move containers in an air-gapped network.
 

@@ -154,7 +154,7 @@ Requests that move through MES, AP, IT Server and OA review, stored as append-on
 
 ```mermaid
 flowchart LR
-    Web["React frontend"] -->|"JWT"| API["FastAPI backend\nworkflow rules"]
+    Web["Requirement page\n(frontend by a teammate)"] -->|"JWT"| API["FastAPI backend\nworkflow rules (mine)"]
     API -->|"SELECT / INSERT only\nsnapshot per change,\napp lock + revision check"| SQL[("SQL Server")]
     API -->|"files, metadata,\ncommit markers"| MinIO[("MinIO")]
     API --> Flow["MES / AP / IT Server / OA\nreview stages"]
